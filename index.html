@@ -51,7 +51,7 @@ footer{border-top:1px solid #263329;padding:25px clamp(16px,4vw,58px);color:#849
 <header>
  <div class="brand"><span class="cloud">CLOUD</span> PLAY X<small>POWERED TO PLAY</small></div>
  <nav class="nav"><a href="#biblioteca">Biblioteca</a><a href="#como-funciona">Como funciona</a><a href="#sobre">Sobre</a></nav>
- <div class="header-actions"><button class="btn" id="favoritesBtn">♡ FAVORITOS</button><button class="btn" id="loginBtn">ENTRAR</button><button class="btn green" id="googleHeaderBtn" type="button">G ENTRAR COM GOOGLE</button><button class="btn green" id="installBtn" style="display:none">INSTALAR</button></div>
+ <div class="header-actions"><button class="btn" id="favoritesBtn">♡ FAVORITOS</button><button class="btn" id="loginBtn">ENTRAR</button><button class="btn green" id="installBtn" style="display:none">INSTALAR</button></div>
 </header>
 <section class="hero">
  <div class="hero-content">
@@ -100,7 +100,6 @@ const loginBtn=document.getElementById("loginBtn");
 function refreshLoginButton(){loginBtn.textContent=isGuest?"CONVIDADO":"ENTRAR";}
 refreshLoginButton();
 loginBtn.onclick=()=>{document.getElementById("loginText").textContent=isGuest?"Você está navegando como convidado. Nesse modo, pode visualizar a biblioteca, mas não iniciar jogos.":"Você pode entrar como convidado para explorar e visualizar a biblioteca. No modo convidado, não é possível iniciar jogos.";document.getElementById("loginModal").classList.add("show");};
-document.getElementById("googleHeaderBtn").onclick=()=>{document.getElementById("loginText").textContent="A opção Google está visível. Para concluir o acesso real, ainda é necessário configurar o provedor Google no Firebase e os domínios autorizados.";document.getElementById("loginModal").classList.add("show");};
 document.getElementById("googleBtn").onclick=()=>{document.getElementById("loginText").textContent="O botão de entrada com Google já está na interface, mas a autenticação segura ainda precisa ser configurada com um projeto Google/Firebase e um Client ID autorizado. Nenhuma conta será conectada até essa configuração ser concluída.";};
 document.getElementById("guestBtn").onclick=()=>{isGuest=true;localStorage.setItem("cpx_guest","1");refreshLoginButton();document.getElementById("loginModal").classList.remove("show");};
 document.getElementById("loginClose").onclick=()=>document.getElementById("loginModal").classList.remove("show");
@@ -132,7 +131,6 @@ const loginModal = document.getElementById("loginModal");
 const loginText = document.getElementById("loginText");
 const loginBtn = document.getElementById("loginBtn");
 const googleBtn = document.getElementById("googleBtn");
-const googleHeaderBtn = document.getElementById("googleHeaderBtn");
 window.cpxOwnerAuthenticated = false;
 
 function showLogin(message) {
@@ -169,7 +167,6 @@ googleBtn.onclick = async () => {
     googleBtn.disabled = false;
   }
 };
-googleHeaderBtn.onclick = () => showLogin();
 loginBtn.onclick = () => showLogin();
 document.getElementById("guestBtn").onclick = async () => {
   localStorage.setItem("cpx_guest", "1");
