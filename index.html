@@ -111,7 +111,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigato
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDXqo-0r-7gxp886-_IOCWBC4bl0tWUFSg",
@@ -126,6 +126,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
 const ownerEmail = "vlancarodriguesdasilva@gmail.com";
 const loginModal = document.getElementById("loginModal");
 const loginText = document.getElementById("loginText");
@@ -156,8 +157,17 @@ function updateAccount(user) {
   }
 }
 googleBtn.onclick = async () => {
-  try { await signInWithRedirect(auth, provider); }
-  catch (error) { loginText.textContent = "Não foi possível iniciar o login: " + error.message; }
+  googleBtn.disabled = true;
+  loginText.textContent = "Conectando sua conta Google...";
+  try {
+    const result = await signInWithPopup(auth, provider);
+    updateAccount(result.user);
+    loginModal.classList.remove("show");
+  } catch (error) {
+    loginText.textContent = "Não foi possível conectar: " + (error.code || error.message) + ". Abra o site no Google Chrome e tente novamente.";
+  } finally {
+    googleBtn.disabled = false;
+  }
 };
 googleHeaderBtn.onclick = () => showLogin();
 loginBtn.onclick = () => showLogin();
@@ -168,9 +178,6 @@ document.getElementById("guestBtn").onclick = async () => {
   loginModal.classList.remove("show");
 };
 document.getElementById("loginClose").onclick = () => loginModal.classList.remove("show");
-getRedirectResult(auth).catch(error => {
-  loginText.textContent = "Erro no login Google: " + error.message;
-});
 onAuthStateChanged(auth, user => {
   localStorage.removeItem("cpx_guest");
   updateAccount(user);
