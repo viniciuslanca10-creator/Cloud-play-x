@@ -89,7 +89,7 @@ let active="Todos",favs=JSON.parse(localStorage.getItem("cpx_favs")||"[]"),showF
 const grid=document.getElementById("grid"),search=document.getElementById("search"),filters=document.getElementById("filters");
 function initials(s){return s.replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"GX"}
 cats.forEach(c=>{let b=document.createElement("button");b.className="filter"+(c==="Todos"?" active":"");b.textContent=c;b.onclick=()=>{active=c;showFavs=false;document.getElementById("favoritesBtn").classList.remove("green");document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.textContent===c));render()};filters.appendChild(b)});
-function openGame(g){document.getElementById("modalTitle").textContent=g.name;document.getElementById("modalBody").textContent="Categoria: "+g.category+". Este jogo está listado no catálogo de demonstração. A conexão com servidores de cloud gaming ainda não foi configurada, por isso o jogo não pode ser iniciado nesta versão.";document.getElementById("modal").classList.add("show")}
+function openGame(g){if(!window.cpxOwnerAuthenticated){document.getElementById("modalTitle").textContent="Acesso restrito";document.getElementById("modalBody").textContent="Somente a conta autorizada vlancarodriguesdasilva@gmail.com pode jogar. Entre com essa conta Google para ter acesso.";document.getElementById("modal").classList.add("show");return}document.getElementById("modalTitle").textContent=g.name;document.getElementById("modalBody").textContent="Sua conta está autorizada. Porém, a conexão com servidores de cloud gaming ainda não foi configurada, então este jogo ainda não pode ser iniciado.";document.getElementById("modal").classList.add("show")}
 function render(){let q=search.value.toLocaleLowerCase("pt-BR");let list=games.filter(g=>(active==="Todos"||g.category===active)&&g.name.toLocaleLowerCase("pt-BR").includes(q)&&(!showFavs||favs.includes(g.name)));document.getElementById("listTitle").textContent=showFavs?"Seus favoritos":active==="Todos"?"Todos os jogos":active;document.getElementById("count").textContent=list.length+" títulos";grid.innerHTML="";if(!list.length){grid.innerHTML='<div class="empty">Nenhum jogo encontrado.</div>';return}
 list.forEach(g=>{let card=document.createElement("article");card.className="game";let cover=document.createElement("div");cover.className="cover";let appId=coverIds[g.name];let specialCover=coverUrls[g.name];if(appId||specialCover){let img=document.createElement("img");img.src=specialCover||( "https://cdn.akamai.steamstatic.com/steam/apps/"+appId+"/library_600x900.jpg");img.alt="Capa de "+g.name;img.loading="lazy";img.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover";img.onerror=()=>{img.remove();let ini=document.createElement("span");ini.className="initials";ini.textContent=initials(g.name);cover.prepend(ini)};cover.append(img)}else{let ini=document.createElement("span");ini.className="initials";ini.textContent=initials(g.name);cover.append(ini)}let tag=document.createElement("span");tag.className="tag";tag.textContent="CLOUD PLAY X";cover.append(tag);let info=document.createElement("div");info.className="game-info";let title=document.createElement("div");title.className="game-title";title.textContent=g.name;let cat=document.createElement("div");cat.className="game-category";cat.textContent=g.category;let actions=document.createElement("div");actions.className="game-actions";let play=document.createElement("button");play.className="play";play.textContent="VER JOGO";play.onclick=()=>openGame(g);let fav=document.createElement("button");fav.className="heart";fav.textContent=favs.includes(g.name)?"♥":"♡";fav.onclick=()=>{favs=favs.includes(g.name)?favs.filter(x=>x!==g.name):[...favs,g.name];localStorage.setItem("cpx_favs",JSON.stringify(favs));render()};actions.append(play,fav);info.append(title,cat,actions);card.append(cover,info);grid.append(card)})}
 search.addEventListener("input",render);
@@ -108,5 +108,72 @@ document.getElementById("loginClose").onclick=()=>document.getElementById("login
 render();
 let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("installBtn").style.display="inline-block"});document.getElementById("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}else alert("No Chrome, abra o menu ⋮ e escolha Instalar app ou Adicionar à tela inicial.")};
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDXqo-0r-7gxp886-_IOCWBC4bl0tWUFSg",
+  authDomain: "cloud-play-x.firebaseapp.com",
+  projectId: "cloud-play-x",
+  storageBucket: "cloud-play-x.firebasestorage.app",
+  messagingSenderId: "114477372174",
+  appId: "1:114477372174:web:6ada12f7cf5da711717d5f",
+  measurementId: "G-M34XR8KJ94"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+const ownerEmail = "vlancarodriguesdasilva@gmail.com";
+const loginModal = document.getElementById("loginModal");
+const loginText = document.getElementById("loginText");
+const loginBtn = document.getElementById("loginBtn");
+const googleBtn = document.getElementById("googleBtn");
+const googleHeaderBtn = document.getElementById("googleHeaderBtn");
+window.cpxOwnerAuthenticated = false;
+
+function showLogin(message) {
+  if (message) loginText.textContent = message;
+  loginModal.classList.add("show");
+}
+function updateAccount(user) {
+  const isOwner = !!user && (user.email || "").toLowerCase() === ownerEmail;
+  window.cpxOwnerAuthenticated = isOwner;
+  if (user && isOwner) {
+    loginBtn.textContent = "MINHA CONTA";
+    loginText.textContent = "Conectado como " + user.email + ". Sua conta tem acesso autorizado ao Cloud Play X.";
+    document.getElementById("guestBtn").style.display = "none";
+  } else if (user) {
+    loginBtn.textContent = "VISITANTE";
+    loginText.textContent = "Conta " + (user.email || "") + " conectada. Esta conta pode apenas visualizar a biblioteca; somente a conta autorizada pode jogar.";
+    document.getElementById("guestBtn").style.display = "none";
+  } else {
+    loginBtn.textContent = localStorage.getItem("cpx_guest") === "1" ? "CONVIDADO" : "ENTRAR";
+    loginText.textContent = "Entre com a conta Google autorizada para jogar ou continue como convidado para apenas visualizar a biblioteca.";
+    document.getElementById("guestBtn").style.display = "block";
+  }
+}
+googleBtn.onclick = async () => {
+  try { await signInWithRedirect(auth, provider); }
+  catch (error) { loginText.textContent = "Não foi possível iniciar o login: " + error.message; }
+};
+googleHeaderBtn.onclick = () => showLogin();
+loginBtn.onclick = () => showLogin();
+document.getElementById("guestBtn").onclick = async () => {
+  localStorage.setItem("cpx_guest", "1");
+  if (auth.currentUser) await signOut(auth);
+  updateAccount(null);
+  loginModal.classList.remove("show");
+};
+document.getElementById("loginClose").onclick = () => loginModal.classList.remove("show");
+getRedirectResult(auth).catch(error => {
+  loginText.textContent = "Erro no login Google: " + error.message;
+});
+onAuthStateChanged(auth, user => {
+  localStorage.removeItem("cpx_guest");
+  updateAccount(user);
+});
 </script>
 </body></html>
