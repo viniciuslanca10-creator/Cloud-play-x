@@ -55,44 +55,87 @@ footer{border-top:1px solid #263329;padding:25px clamp(16px,4vw,58px);color:#849
 </header>
 <section class="hero">
  <div class="hero-content">
-  <div class="eyebrow">O seu próximo nível começa aqui</div>
-  <h1>SEUS JOGOS.<br><span>SUA NUVEM.</span></h1>
-  <p>Descubra uma biblioteca de jogos em uma experiência criada para o seu celular. Encontre seu próximo jogo e explore o catálogo Cloud Play X.</p>
-  <div class="hero-cta"><button class="btn green" onclick="document.getElementById('biblioteca').scrollIntoView({behavior:'smooth'})">EXPLORAR JOGOS ↗</button><button class="btn" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">COMO FUNCIONA</button></div>
-  <div class="proof"><span>✦ <b>53 títulos</b> no catálogo inicial</span><span>✦ <b>Português</b></span><span>✦ <b>Mobile first</b></span></div>
+ <div class="eyebrow">O seu próximo nível começa aqui</div>
+ <h1>SEUS JOGOS.<br><span>SUA NUVEM.</span></h1>
+ <p>Descubra uma biblioteca de jogos em uma experiência criada para o seu celular. Encontre seu próximo jogo e explore o catálogo Cloud Play X.</p>
+ <div class="hero-cta"><button class="btn green" onclick="document.getElementById('biblioteca').scrollIntoView({behavior:'smooth'})">EXPLORAR JOGOS ↗</button><button class="btn" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">COMO FUNCIONA</button></div>
+ <div class="proof"><span>✦ <b>53 títulos</b> no catálogo inicial</span><span>✦ <b>Português</b></span><span>✦ <b>Mobile first</b></span></div>
  </div>
 </section>
 <main>
  <section class="featured" id="como-funciona">
-  <article class="feature"><div class="kicker">01 / DESCOBRIR</div><h3>Uma biblioteca em expansão</h3><p>Explore jogos por categoria e encontre seus favoritos.</p></article>
-  <article class="feature"><div class="kicker">02 / ORGANIZAR</div><h3>Seu espaço gamer</h3><p>Pesquise títulos e guarde jogos na sua lista pessoal.</p></article>
-  <article class="feature"><div class="kicker">03 / JOGAR</div><h3>Streaming é o próximo passo</h3><p>Prepare sua experiência para conectar a servidores de jogos.</p></article>
+ <article class="feature"><div class="kicker">01 / DESCOBRIR</div><h3>Uma biblioteca em expansão</h3><p>Explore jogos por categoria e encontre seus favoritos.</p></article>
+ <article class="feature"><div class="kicker">02 / ORGANIZAR</div><h3>Seu espaço gamer</h3><p>Pesquise títulos e guarde jogos na sua lista pessoal.</p></article>
+ <article class="feature"><div class="kicker">03 / JOGAR</div><h3>Streaming é o próximo passo</h3><p>Prepare sua experiência para conectar a servidores de jogos.</p></article>
  </section>
  <section id="biblioteca">
-  <div class="section-top"><div><h2>Biblioteca de jogos</h2><p>Explore o catálogo do Cloud Play X.</p></div><div class="searchbar"><input id="search" placeholder="⌕  Buscar jogo..." aria-label="Buscar jogo"></div></div>
-  <div class="filters" id="filters"></div>
-  <div class="section-top"><h2 id="listTitle" style="font-size:17px">Todos os jogos</h2><span id="count" style="font-size:11px;color:#a6b3a9">53 títulos</span></div>
-  <div class="grid" id="grid"></div>
+ <div class="section-top"><div><h2>Biblioteca de jogos</h2><p>Explore o catálogo do Cloud Play X.</p></div><div class="searchbar"><input id="search" placeholder="⌕ Buscar jogo..." aria-label="Buscar jogo"></div></div>
+ <div class="filters" id="filters"></div>
+ <div class="section-top"><h2 id="listTitle" style="font-size:17px">Todos os jogos</h2><span id="count" style="font-size:11px;color:#a6b3a9">53 títulos</span></div>
+ <div class="grid" id="grid"></div>
  </section>
  <div class="notice" id="sobre"><strong>Transparência:</strong> este é o site protótipo do Cloud Play X. Os títulos aparecem como catálogo, mas os jogos não estão incluídos nem podem ser iniciados por streaming ainda. Para jogar títulos de PC/console, será necessário integrar um serviço/servidor compatível e ter acesso autorizado a cada jogo. O Cloud Play X não é afiliado à NVIDIA GeForce NOW, Chikii ou Bikii.</div>
 </main>
 <footer><span>© 2026 CLOUD PLAY X — PROJETO INDEPENDENTE</span><span>CATÁLOGO DE DEMONSTRAÇÃO • PORTUGUÊS (BR)</span></footer>
 <div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle"></h3><p id="modalBody"></p><button class="btn green" id="modalClose">FECHAR</button></div></div>
 <script>
-const games=[{"id": 0, "name": "Grand Theft Auto V", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Grand Theft Auto: San Andreas", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Red Dead Redemption 2", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Cyberpunk 2077", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Watch Dogs 2", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Just Cause 4", "category": "Ação e mundo aberto"}, {"id": 0, "name": "The Sims 4", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Elden Ring", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Stray", "category": "Ação e mundo aberto"}, {"id": 0, "name": "God of War", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Marvel's Spider-Man Remastered", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Marvel's Spider-Man: Miles Morales", "category": "Ação e mundo aberto"}, {"id": 0, "name": "The Witcher 3", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Ghostwire: Tokyo", "category": "Ação e mundo aberto"}, {"id": 0, "name": "The Last of Us Part I", "category": "Ação e mundo aberto"}, {"id": 0, "name": "ARK: Survival Evolved", "category": "Ação e mundo aberto"}, {"id": 1, "name": "Naruto Shippuden: Ultimate Ninja Storm 4", "category": "Anime"}, {"id": 1, "name": "Demon Slayer: The Hinokami Chronicles", "category": "Anime"}, {"id": 1, "name": "Jump Force", "category": "Anime"}, {"id": 1, "name": "Dragon Ball Z: Kakarot", "category": "Anime"}, {"id": 1, "name": "Dragon Ball FighterZ", "category": "Anime"}, {"id": 1, "name": "One Piece: Pirate Warriors 4", "category": "Anime"}, {"id": 1, "name": "Attack on Titan 2", "category": "Anime"}, {"id": 2, "name": "Mortal Kombat 11", "category": "Luta"}, {"id": 2, "name": "Tekken 7", "category": "Luta"}, {"id": 2, "name": "Injustice 2", "category": "Luta"}, {"id": 2, "name": "Sifu", "category": "Luta"}, {"id": 2, "name": "Street Fighter V", "category": "Luta"}, {"id": 3, "name": "Forza Horizon 5", "category": "Corrida e esportes"}, {"id": 3, "name": "FIFA 23", "category": "Corrida e esportes"}, {"id": 3, "name": "FIFA 22", "category": "Corrida e esportes"}, {"id": 3, "name": "FIFA 19", "category": "Corrida e esportes"}, {"id": 3, "name": "eFootball PES 2021", "category": "Corrida e esportes"}, {"id": 3, "name": "NBA 2K23", "category": "Corrida e esportes"}, {"id": 3, "name": "NBA 2K19", "category": "Corrida e esportes"}, {"id": 3, "name": "WWE 2K23", "category": "Corrida e esportes"}, {"id": 3, "name": "WWE 2K22", "category": "Corrida e esportes"}, {"id": 3, "name": "Euro Truck Simulator 2", "category": "Corrida e esportes"}, {"id": 3, "name": "BeamNG.drive", "category": "Corrida e esportes"}, {"id": 3, "name": "RIDE 4", "category": "Corrida e esportes"}, {"id": 4, "name": "Resident Evil 4", "category": "Terror e sobrevivência"}, {"id": 4, "name": "Resident Evil Village", "category": "Terror e sobrevivência"}, {"id": 4, "name": "Poppy Playtime", "category": "Terror e sobrevivência"}, {"id": 4, "name": "Choo-Choo Charles", "category": "Terror e sobrevivência"}, {"id": 4, "name": "Dead by Daylight", "category": "Terror e sobrevivência"}, {"id": 4, "name": "Dying Light 2", "category": "Terror e sobrevivência"}, {"id": 5, "name": "Cuphead", "category": "Outros"}, {"id": 5, "name": "Battlefield V", "category": "Outros"}, {"id": 5, "name": "Stardew Valley", "category": "Outros"}, {"id": 5, "name": "Raft", "category": "Outros"}, {"id": 5, "name": "Hitman: Absolution", "category": "Outros"}, {"id": 5, "name": "Troublemaker", "category": "Outros"}, {"id": 5, "name": "Minecraft", "category": "Outros"}];
+const games=[
+{"id": 0, "name": "Grand Theft Auto V", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "Grand Theft Auto: San Andreas", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "Red Dead Redemption 2", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "Cyberpunk 2077", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "Watch Dogs 2", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "Just Cause 4", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "The Sims 4", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "Elden Ring", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "Stray", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "God of War", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "Marvel's Spider-Man Remastered", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "Marvel's Spider-Man: Miles Morales", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "The Witcher 3", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "Ghostwire: Tokyo", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "The Last of Us Part I", "category": "Ação e mundo aberto"},
+{"id": 0, "name": "ARK: Survival Evolved", "category": "Ação e mundo aberto"},
+{"id": 1, "name": "Naruto Shippuden: Ultimate Ninja Storm 4", "category": "Anime"},
+{"id": 1, "name": "Demon Slayer: The Hinokami Chronicles", "category": "Anime"},
+{"id": 1, "name": "Jump Force", "category": "Anime"},
+{"id": 1, "name": "Dragon Ball Z: Kakarot", "category": "Anime"},
+{"id": 1, "name": "Dragon Ball FighterZ", "category": "Anime"},
+{"id": 1, "name": "One Piece: Pirate Warriors 4", "category": "Anime"},
+{"id": 1, "name": "Attack on Titan 2", "category": "Anime"},
+{"id": 2, "name": "Mortal Kombat 11", "category": "Luta"},
+{"id": 2, "name": "Tekken 7", "category": "Luta"},
+{"id": 2, "name": "Injustice 2", "category": "Luta"},
+{"id": 2, "name": "Sifu", "category": "Luta"},
+{"id": 2, "name": "Street Fighter V", "category": "Luta"},
+{"id": 3, "name": "Forza Horizon 5", "category": "Corrida e esportes"},
+{"id": 3, "name": "FIFA 23", "category": "Corrida e esportes"},
+{"id": 3, "name": "FIFA 22", "category": "Corrida e esportes"},
+{"id": 3, "name": "FIFA 19", "category": "Corrida e esportes"},
+{"id": 3, "name": "eFootball PES 2021", "category": "Corrida e esportes"},
+{"id": 3, "name": "NBA 2K23", "category": "Corrida e esportes"},
+{"id": 3, "name": "NBA 2K19", "category": "Corrida e esportes"},
+{"id": 3, "name": "WWE 2K23", "category": "Corrida e esportes"},
+{"id": 3, "name": "WWE 2K22", "category": "Corrida e esportes"},
+{"id": 3, "name": "Euro Truck Simulator 2", "category": "Corrida e esportes"},
+{"id": 3, "name": "BeamNG.drive", "category": "Corrida e esportes"},
+{"id": 3, "name": "RIDE 4", "category": "Corrida e esportes"},
+{"id": 4, "name": "Resident Evil 4 Remake", "category": "Terror e sobrevivência"},
+{"id": 4, "name": "Resident Evil Village", "category": "Terror e sobrevivência"},
+{"id": 4, "name": "Poppy Playtime", "category": "Terror e sobrevivência"},
+{"id": 4, "name": "Choo-Choo Charles", "category": "Terror e sobrevivência"},
+{"id": 4, "name": "Dead by Daylight", "category": "Terror e sobrevivência"},
+{"id": 4, "name": "Dying Light 2", "category": "Terror e sobrevivência"},
+{"id": 5, "name": "Cuphead", "category": "Outros"},
+{"id": 5, "name": "Battlefield V", "category": "Outros"},
+{"id": 5, "name": "Stardew Valley", "category": "Outros"},
+{"id": 5, "name": "Raft", "category": "Outros"},
+{"id": 5, "name": "Hitman: Absolution", "category": "Outros"},
+{"id": 5, "name": "Troublemaker", "category": "Outros"},
+{"id": 5, "name": "Minecraft", "category": "Outros"}];
+
 const cats=["Todos",...new Set(games.map(g=>g.category))];
+
 let active="Todos",favs=JSON.parse(localStorage.getItem("cpx_favs")||"[]"),showFavs=false;
-const grid=document.getElementById("grid"),search=document.getElementById("search"),filters=document.getElementById("filters");
-function initials(s){return s.replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"GX"}
-cats.forEach(c=>{let b=document.createElement("button");b.className="filter"+(c==="Todos"?" active":"");b.textContent=c;b.onclick=()=>{active=c;showFavs=false;document.getElementById("favoritesBtn").classList.remove("green");document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.textContent===c));render()};filters.appendChild(b)});
-function openGame(g){document.getElementById("modalTitle").textContent=g.name;document.getElementById("modalBody").textContent="Categoria: "+g.category+". Este jogo está listado no catálogo de demonstração. A conexão com servidores de cloud gaming ainda não foi configurada, por isso o jogo não pode ser iniciado nesta versão.";document.getElementById("modal").classList.add("show")}
-function render(){let q=search.value.toLocaleLowerCase("pt-BR");let list=games.filter(g=>(active==="Todos"||g.category===active)&&g.name.toLocaleLowerCase("pt-BR").includes(q)&&(!showFavs||favs.includes(g.name)));document.getElementById("listTitle").textContent=showFavs?"Seus favoritos":active==="Todos"?"Todos os jogos":active;document.getElementById("count").textContent=list.length+" títulos";grid.innerHTML="";if(!list.length){grid.innerHTML='<div class="empty">Nenhum jogo encontrado.</div>';return}
-list.forEach(g=>{let card=document.createElement("article");card.className="game";let cover=document.createElement("div");cover.className="cover";let ini=document.createElement("span");ini.className="initials";ini.textContent=initials(g.name);let tag=document.createElement("span");tag.className="tag";tag.textContent="CLOUD PLAY X";cover.append(ini,tag);let info=document.createElement("div");info.className="game-info";let title=document.createElement("div");title.className="game-title";title.textContent=g.name;let cat=document.createElement("div");cat.className="game-category";cat.textContent=g.category;let actions=document.createElement("div");actions.className="game-actions";let play=document.createElement("button");play.className="play";play.textContent="VER JOGO";play.onclick=()=>openGame(g);let fav=document.createElement("button");fav.className="heart";fav.textContent=favs.includes(g.name)?"♥":"♡";fav.onclick=()=>{favs=favs.includes(g.name)?favs.filter(x=>x!==g.name):[...favs,g.name];localStorage.setItem("cpx_favs",JSON.stringify(favs));render()};actions.append(play,fav);info.append(title,cat,actions);card.append(cover,info);grid.append(card)})}
-search.addEventListener("input",render);
-document.getElementById("favoritesBtn").onclick=()=>{showFavs=!showFavs;active="Todos";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.textContent==="Todos"));document.getElementById("favoritesBtn").classList.toggle("green",showFavs);render()};
-document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("show");
-render();
-let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("installBtn").style.display="inline-block"});document.getElementById("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}else alert("No Chrome, abra o menu ⋮ e escolha Instalar app ou Adicionar à tela inicial.")};
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script>
-</body></html>
+
+const grid=document.getElementById("grid"),search=document
