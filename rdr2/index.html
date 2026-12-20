@@ -1,16 +1,155 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Cloud Play X</title>
+    <title>Jogo de Cowboy — Cloud Play X</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        *{margin:0; padding:0; box-sizing:border-box; font-family:Arial;}
+        body{background:#87CEEB; overflow:hidden; touch-action:none;}
+        canvas{display:block; background:linear-gradient(to bottom, #87CEEB 0%, #f4d03f 60%, #8b4513 60%, #5c3a21 100%);}
+        .controles{position:fixed; bottom:20px; left:0; right:0; display:flex; justify-content:space-between; padding:0 20px; pointer-events:none;}
+        .esquerda, .direita{display:flex; gap:10px; pointer-events:auto;}
+        .btn{width:70px; height:70px; background:rgba(0,0,0,0.5); color:white; border:none; border-radius:50%; font-size:24px; touch-action:manipulation;}
+        .info{position:fixed; top:10px; left:10px; background:rgba(0,0,0,0.6); color:white; padding:10px; border-radius:8px; font-size:14px; z-index:10;}
+    </style>
 </head>
-<body style="text-align:center; margin-top:50px; font-family:Arial; background:#1a1a1a; color:white;">
-    <h1>🎮 Cloud Play X</h1>
-    <p>Cloud game para passar o tempo com horas infinitas e sem espera</p>
-    <br>
-    
-    <a href="rdr2/index.html">
-        <button style="padding:20px 40px; font-size:20px; background:#8b4513; color:white; border:none; border-radius:8px; cursor:pointer;">▶️ RED DEAD REDEMPTION 2</button>
-    </a>
+<body>
+    <div class="info">
+        🏹 Pontos: <span id="pontos">0</span><br>
+        📱 Toque os botões para mover e atirar
+    </div>
+    <canvas id="cena"></canvas>
+    <div class="controles">
+        <div class="esquerda">
+            <button class="btn" id="btnEsq">◀</button>
+            <button class="btn" id="btnDir">▶</button>
+        </div>
+        <div class="direita">
+            <button class="btn" id="btnPular">▲</button>
+            <button class="btn" id="btnAtirar">🎯</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('cena');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let pontos = 0;
+        let jogador = {x:100, y:canvas.height-150, w:50, h:70, vx:0, vy:0, noChao:true, virado:1};
+        let balas = [];
+        let inimigos = [];
+        let teclas = {esq:false, dir:false, pular:false, atirar:false};
+
+        document.getElementById('btnEsq').addEventListener('touchstart', e=>{e.preventDefault(); teclas.esq=true;});
+        document.getElementById('btnEsq').addEventListener('touchend', ()=>teclas.esq=false);
+        document.getElementById('btnDir').addEventListener('touchstart', e=>{e.preventDefault(); teclas.dir=true;});
+        document.getElementById('btnDir').addEventListener('touchend', ()=>teclas.dir=false);
+        document.getElementById('btnPular').addEventListener('touchstart', e=>{e.preventDefault(); if(jogador.noChao){jogador.vy=-14; jogador.noChao=false;}});
+        document.getElementById('btnAtirar').addEventListener('touchstart', e=>{e.preventDefault(); atirar();});
+
+        function atirar(){
+            balas.push({x:jogador.x+jogador.w/2, y:jogador.y+30, vx:jogador.virado*10, vida:100});
+        }
+
+        setInterval(()=>{
+            inimigos.push({x:Math.random()>0.5 ? canvas.width+50 : -50, y:canvas.height-120, w:40, h:60, vx:Math.random()>0.5 ? -1.5 : 1.5});
+        }, 2000);
+
+        function atualizar(){
+            if(teclas.esq){jogador.vx=-4; jogador.virado=-1;}
+            else if(teclas.dir){jogador.vx=4; jogador.virado=1;}
+            else jogador.vx*=0.8;
+
+            jogador.x += jogador.vx;
+            jogador.vy += 0.6;
+            jogador.y += jogador.vy;
+            
+            if(jogador.y > canvas.height - 150){
+                jogador.y = canvas.height - 150;
+                jogador.vy = 0;
+                jogador.noChao = true;
+            }
+
+            balas = balas.filter(b=>{b.x += b.vx; b.vida--; return b.vida>0;});
+            
+            inimigos = inimigos.filter(inimigo=>{
+                inimigo.x += inimigo.vx;
+                for(let b of balas){
+                    if(b.x>inimigo.x && b.x<inimigo.x+inimigo.w && b.y>inimigo.y && b.y<inimigo.y+inimigo.h){
+                        pontos++;
+                        document.getElementById('pontos').textContent = pontos;
+                        b.vida = 0;
+                        return false;
+                    }
+                }
+                return inimigo.x > -100 && inimigo.x < canvas.width+100;
+            });
+        }
+
+        function desenhar(){
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            
+            // Sol
+            ctx.fillStyle='#f4d03f';
+            ctx.beginPath();
+            ctx.arc(canvas.width-100, 80, 50, 0, Math.PI*2);
+            ctx.fill();
+
+            // Chão
+            ctx.fillStyle='#8b4513';
+            ctx.fillRect(0, canvas.height-80, canvas.width, 80);
+
+            // Jogador
+            ctx.save();
+            ctx.translate(jogador.x+jogador.w/2, jogador.y);
+            ctx.scale(jogador.virado, 1);
+            ctx.fillStyle='#8b4513';
+            ctx.fillRect(-jogador.w/2, 0, jogador.w, jogador.h);
+            ctx.fillStyle='#f5deb3';
+            ctx.beginPath();
+            ctx.arc(0, 15, 18, 0, Math.PI*2);
+            ctx.fill();
+            ctx.fillStyle='#5c3a21';
+            ctx.fillRect(-22, 0, 44, 8);
+            ctx.fillRect(-15, -5, 30, 10);
+            ctx.fillStyle='#333';
+            ctx.fillRect(10, 30, 25, 6);
+            ctx.restore();
+
+            // Balas
+            ctx.fillStyle='#ffd700';
+            balas.forEach(b=>{
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, 5, 0, Math.PI*2);
+                ctx.fill();
+            });
+
+            // Inimigos
+            inimigos.forEach(i=>{
+                ctx.fillStyle='#4a0000';
+                ctx.fillRect(i.x, i.y, i.w, i.h);
+                ctx.fillStyle='#ddd';
+                ctx.beginPath();
+                ctx.arc(i.x+i.w/2, i.y+15, 15, 0, Math.PI*2);
+                ctx.fill();
+            });
+        }
+
+        function loop(){
+            atualizar();
+            desenhar();
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+        window.addEventListener('resize', ()=>{
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
 </body>
 </html>
+
 
