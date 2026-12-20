@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101812">
+<meta name="description" content="Cloud Play X — sua central de jogos na nuvem.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Cloud Play X — Jogue na nuvem</title>
+<style>
+:root{--bg:#0b100d;--panel:#151d18;--panel2:#1b261f;--text:#f3f7f3;--muted:#a6b3a9;--green:#76b900;--green2:#9be331;--line:#2a392e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,58px);background:#0b100dee;border-bottom:1px solid #ffffff12;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brand{font-weight:950;letter-spacing:1.4px;font-size:20px}.brand .cloud{color:var(--green2)}.brand small{display:block;font-size:8px;letter-spacing:3px;color:#9cab9f;font-weight:700;margin-top:1px}
+.nav{display:flex;gap:25px;align-items:center}.nav a{font-size:13px;color:#c4cec6;text-decoration:none}.nav a:hover{color:var(--green2)}
+.header-actions{display:flex;gap:10px;align-items:center}.btn{border:1px solid #4b5b4e;border-radius:3px;padding:10px 17px;color:white;background:transparent;font-weight:750;font-size:12px;letter-spacing:.5px}.btn.green{background:var(--green);border-color:var(--green);color:#10150c}.btn:hover{filter:brightness(1.12)}
+.hero{min-height:490px;position:relative;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#0b100d 0%,#0b100deF 31%,#0b100d77 72%,#0b100d55),radial-gradient(ellipse at 75% 45%,#45652b 0%,#263c27 22%,#17271d 45%,#0b100d 75%)}
+.hero:before{content:"";position:absolute;right:5%;top:9%;width:min(48vw,610px);height:80%;border:1px solid #b5f46a33;transform:skew(-13deg);background:repeating-linear-gradient(135deg,#a1dd4b0a 0 2px,transparent 2px 17px);box-shadow:0 0 90px #78b90018,inset 0 0 80px #78b90012}
+.hero:after{content:"XP";position:absolute;right:13%;top:12%;font-size:clamp(150px,25vw,330px);font-weight:1000;letter-spacing:-25px;color:#c8ff8a0c;transform:skew(-9deg)}
+.hero-content{position:relative;z-index:1;padding:68px clamp(18px,7vw,100px);max-width:700px}
+.eyebrow{font-size:11px;letter-spacing:3px;font-weight:850;color:var(--green2);text-transform:uppercase}
+.hero h1{font-size:clamp(40px,6vw,74px);line-height:.98;letter-spacing:-3px;margin:18px 0 16px;font-weight:950}.hero h1 span{color:var(--green2)}
+.hero p{color:#c3cec5;max-width:510px;line-height:1.65;font-size:15px}.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.proof{display:flex;gap:24px;flex-wrap:wrap;margin-top:34px;color:#b6c3b8;font-size:11px}.proof b{color:white}
+main{max-width:1440px;margin:auto;padding:36px clamp(16px,4vw,58px) 70px}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:8px 0 18px}.section-top h2{font-size:24px;margin:0;letter-spacing:-.7px}.section-top p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.searchbar{display:flex;gap:9px;max-width:460px}.searchbar input{width:100%;background:#131b15;border:1px solid var(--line);border-radius:3px;color:white;padding:12px 14px;outline:none}.searchbar input:focus{border-color:var(--green)}
+.filters{display:flex;gap:8px;overflow:auto;padding:4px 0 22px}.filter{white-space:nowrap;border:1px solid #344237;background:#121a14;color:#c5d0c7;padding:9px 13px;border-radius:2px;font-size:11px;font-weight:750}.filter.active{background:var(--green);color:#10150c;border-color:var(--green)}
+.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:38px}
+.feature{min-height:150px;padding:18px;position:relative;overflow:hidden;background:linear-gradient(120deg,#253d27,#152019);border:1px solid #3c563b}
+.feature:nth-child(2){background:linear-gradient(120deg,#2d333b,#171d24)}.feature:nth-child(3){background:linear-gradient(120deg,#3d2b24,#211815)}
+.feature .kicker{font-size:9px;letter-spacing:2px;color:var(--green2);font-weight:900}.feature h3{font-size:21px;margin:12px 0 6px}.feature p{font-size:11px;color:#bdc9bf;margin:0;max-width:230px}.feature:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #ffffff22;border-radius:50%;right:-20px;bottom:-50px;box-shadow:0 0 0 17px #ffffff08,0 0 0 34px #ffffff05}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.game{background:#141c16;border:1px solid #29372c;min-width:0;transition:transform .18s,border-color .18s}.game:hover{transform:translateY(-3px);border-color:#6d9d3d}
+.cover{height:132px;position:relative;display:flex;align-items:end;padding:13px;overflow:hidden;background:linear-gradient(135deg,#314b2c,#192a20 65%,#111b14)}
+.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#ffffff12 30.5%,transparent 31%,transparent 62%,#ffffff0c 62.5%,transparent 63%)}
+.cover:after{content:"";position:absolute;width:130px;height:130px;right:-35px;top:-55px;border:1px solid #ffffff36;border-radius:50%;box-shadow:0 0 0 15px #ffffff0a,0 0 0 30px #ffffff07}
+.cover .initials{font-size:35px;font-weight:1000;letter-spacing:-2px;color:#f5ffe9;text-shadow:0 3px 18px #0009;position:relative;z-index:1}.cover .tag{position:absolute;right:10px;bottom:10px;z-index:1;font-size:8px;letter-spacing:1px;color:#d4e4d6;background:#0b100dcc;padding:5px 7px}
+.game-info{padding:12px}.game-title{font-size:13px;font-weight:800;line-height:1.35;min-height:35px}.game-category{font-size:10px;color:#a4b3a7;margin:5px 0 12px}.game-actions{display:flex;gap:7px}.play{flex:1;background:var(--green);border:0;color:#10150c;font-size:10px;font-weight:900;letter-spacing:.5px;padding:10px 7px}.heart{width:38px;border:1px solid #405044;background:transparent;color:white;font-size:17px}
+.empty{padding:30px;text-align:center;border:1px dashed #3a493d;color:var(--muted);grid-column:1/-1}
+.notice{margin-top:35px;background:#151e17;border-left:3px solid var(--green);padding:17px 19px;color:#c4d0c6;font-size:12px;line-height:1.6}.notice strong{color:white}
+footer{border-top:1px solid #263329;padding:25px clamp(16px,4vw,58px);color:#849288;font-size:10px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.dialog{width:min(460px,100%);background:#172119;border:1px solid #526a4b;padding:23px}.dialog h3{margin:0 0 10px;font-size:22px}.dialog p{color:#c2cec4;font-size:13px;line-height:1.6}.dialog button{margin-top:12px;width:100%}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cover{height:155px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){.nav{display:none}.hero{min-height:440px}.hero:before{right:-20%;width:75vw}.featured{grid-template-columns:1fr}.feature{min-height:120px}.section-top{align-items:start;flex-direction:column}.searchbar{max-width:none;width:100%}.cover{height:115px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span class="cloud">CLOUD</span> PLAY X<small>POWERED TO PLAY</small></div>
+ <nav class="nav"><a href="#biblioteca">Biblioteca</a><a href="#como-funciona">Como funciona</a><a href="#sobre">Sobre</a></nav>
+ <div class="header-actions"><button class="btn" id="favoritesBtn">♡ FAVORITOS</button><button class="btn green" id="installBtn" style="display:none">INSTALAR</button></div>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">O seu próximo nível começa aqui</div>
+  <h1>SEUS JOGOS.<br><span>SUA NUVEM.</span></h1>
+  <p>Descubra uma biblioteca de jogos em uma experiência criada para o seu celular. Encontre seu próximo jogo e explore o catálogo Cloud Play X.</p>
+  <div class="hero-cta"><button class="btn green" onclick="document.getElementById('biblioteca').scrollIntoView({behavior:'smooth'})">EXPLORAR JOGOS ↗</button><button class="btn" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">COMO FUNCIONA</button></div>
+  <div class="proof"><span>✦ <b>53 títulos</b> no catálogo inicial</span><span>✦ <b>Português</b></span><span>✦ <b>Mobile first</b></span></div>
+ </div>
+</section>
+<main>
+ <section class="featured" id="como-funciona">
+  <article class="feature"><div class="kicker">01 / DESCOBRIR</div><h3>Uma biblioteca em expansão</h3><p>Explore jogos por categoria e encontre seus favoritos.</p></article>
+  <article class="feature"><div class="kicker">02 / ORGANIZAR</div><h3>Seu espaço gamer</h3><p>Pesquise títulos e guarde jogos na sua lista pessoal.</p></article>
+  <article class="feature"><div class="kicker">03 / JOGAR</div><h3>Streaming é o próximo passo</h3><p>Prepare sua experiência para conectar a servidores de jogos.</p></article>
+ </section>
+ <section id="biblioteca">
+  <div class="section-top"><div><h2>Biblioteca de jogos</h2><p>Explore o catálogo do Cloud Play X.</p></div><div class="searchbar"><input id="search" placeholder="⌕  Buscar jogo..." aria-label="Buscar jogo"></div></div>
+  <div class="filters" id="filters"></div>
+  <div class="section-top"><h2 id="listTitle" style="font-size:17px">Todos os jogos</h2><span id="count" style="font-size:11px;color:#a6b3a9">53 títulos</span></div>
+  <div class="grid" id="grid"></div>
+ </section>
+ <div class="notice" id="sobre"><strong>Transparência:</strong> este é o site protótipo do Cloud Play X. Os títulos aparecem como catálogo, mas os jogos não estão incluídos nem podem ser iniciados por streaming ainda. Para jogar títulos de PC/console, será necessário integrar um serviço/servidor compatível e ter acesso autorizado a cada jogo. O Cloud Play X não é afiliado à NVIDIA GeForce NOW, Chikii ou Bikii.</div>
+</main>
+<footer><span>© 2026 CLOUD PLAY X — PROJETO INDEPENDENTE</span><span>CATÁLOGO DE DEMONSTRAÇÃO • PORTUGUÊS (BR)</span></footer>
+<div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle"></h3><p id="modalBody"></p><button class="btn green" id="modalClose">FECHAR</button></div></div>
+<script>
+const games=[{"id": 0, "name": "Grand Theft Auto V", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Grand Theft Auto: San Andreas", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Red Dead Redemption 2", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Cyberpunk 2077", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Watch Dogs 2", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Just Cause 4", "category": "Ação e mundo aberto"}, {"id": 0, "name": "The Sims 4", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Elden Ring", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Stray", "category": "Ação e mundo aberto"}, {"id": 0, "name": "God of War", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Marvel's Spider-Man Remastered", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Marvel's Spider-Man: Miles Morales", "category": "Ação e mundo aberto"}, {"id": 0, "name": "The Witcher 3", "category": "Ação e mundo aberto"}, {"id": 0, "name": "Ghostwire: Tokyo", "category": "Ação e mundo aberto"}, {"id": 0, "name": "The Last of Us Part I", "category": "Ação e mundo aberto"}, {"id": 0, "name": "ARK: Survival Evolved", "category": "Ação e mundo aberto"}, {"id": 1, "name": "Naruto Shippuden: Ultimate Ninja Storm 4", "category": "Anime"}, {"id": 1, "name": "Demon Slayer: The Hinokami Chronicles", "category": "Anime"}, {"id": 1, "name": "Jump Force", "category": "Anime"}, {"id": 1, "name": "Dragon Ball Z: Kakarot", "category": "Anime"}, {"id": 1, "name": "Dragon Ball FighterZ", "category": "Anime"}, {"id": 1, "name": "One Piece: Pirate Warriors 4", "category": "Anime"}, {"id": 1, "name": "Attack on Titan 2", "category": "Anime"}, {"id": 2, "name": "Mortal Kombat 11", "category": "Luta"}, {"id": 2, "name": "Tekken 7", "category": "Luta"}, {"id": 2, "name": "Injustice 2", "category": "Luta"}, {"id": 2, "name": "Sifu", "category": "Luta"}, {"id": 2, "name": "Street Fighter V", "category": "Luta"}, {"id": 3, "name": "Forza Horizon 5", "category": "Corrida e esportes"}, {"id": 3, "name": "FIFA 23", "category": "Corrida e esportes"}, {"id": 3, "name": "FIFA 22", "category": "Corrida e esportes"}, {"id": 3, "name": "FIFA 19", "category": "Corrida e esportes"}, {"id": 3, "name": "eFootball PES 2021", "category": "Corrida e esportes"}, {"id": 3, "name": "NBA 2K23", "category": "Corrida e esportes"}, {"id": 3, "name": "NBA 2K19", "category": "Corrida e esportes"}, {"id": 3, "name": "WWE 2K23", "category": "Corrida e esportes"}, {"id": 3, "name": "WWE 2K22", "category": "Corrida e esportes"}, {"id": 3, "name": "Euro Truck Simulator 2", "category": "Corrida e esportes"}, {"id": 3, "name": "BeamNG.drive", "category": "Corrida e esportes"}, {"id": 3, "name": "RIDE 4", "category": "Corrida e esportes"}, {"id": 4, "name": "Resident Evil 4", "category": "Terror e sobrevivência"}, {"id": 4, "name": "Resident Evil Village", "category": "Terror e sobrevivência"}, {"id": 4, "name": "Poppy Playtime", "category": "Terror e sobrevivência"}, {"id": 4, "name": "Choo-Choo Charles", "category": "Terror e sobrevivência"}, {"id": 4, "name": "Dead by Daylight", "category": "Terror e sobrevivência"}, {"id": 4, "name": "Dying Light 2", "category": "Terror e sobrevivência"}, {"id": 5, "name": "Cuphead", "category": "Outros"}, {"id": 5, "name": "Battlefield V", "category": "Outros"}, {"id": 5, "name": "Stardew Valley", "category": "Outros"}, {"id": 5, "name": "Raft", "category": "Outros"}, {"id": 5, "name": "Hitman: Absolution", "category": "Outros"}, {"id": 5, "name": "Troublemaker", "category": "Outros"}, {"id": 5, "name": "Minecraft", "category": "Outros"}];
+const cats=["Todos",...new Set(games.map(g=>g.category))];
+let active="Todos",favs=JSON.parse(localStorage.getItem("cpx_favs")||"[]"),showFavs=false;
+const grid=document.getElementById("grid"),search=document.getElementById("search"),filters=document.getElementById("filters");
+function initials(s){return s.replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"GX"}
+cats.forEach(c=>{let b=document.createElement("button");b.className="filter"+(c==="Todos"?" active":"");b.textContent=c;b.onclick=()=>{active=c;showFavs=false;document.getElementById("favoritesBtn").classList.remove("green");document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.textContent===c));render()};filters.appendChild(b)});
+function openGame(g){document.getElementById("modalTitle").textContent=g.name;document.getElementById("modalBody").textContent="Categoria: "+g.category+". Este jogo está listado no catálogo de demonstração. A conexão com servidores de cloud gaming ainda não foi configurada, por isso o jogo não pode ser iniciado nesta versão.";document.getElementById("modal").classList.add("show")}
+function render(){let q=search.value.toLocaleLowerCase("pt-BR");let list=games.filter(g=>(active==="Todos"||g.category===active)&&g.name.toLocaleLowerCase("pt-BR").includes(q)&&(!showFavs||favs.includes(g.name)));document.getElementById("listTitle").textContent=showFavs?"Seus favoritos":active==="Todos"?"Todos os jogos":active;document.getElementById("count").textContent=list.length+" títulos";grid.innerHTML="";if(!list.length){grid.innerHTML='<div class="empty">Nenhum jogo encontrado.</div>';return}
+list.forEach(g=>{let card=document.createElement("article");card.className="game";let cover=document.createElement("div");cover.className="cover";let ini=document.createElement("span");ini.className="initials";ini.textContent=initials(g.name);let tag=document.createElement("span");tag.className="tag";tag.textContent="CLOUD PLAY X";cover.append(ini,tag);let info=document.createElement("div");info.className="game-info";let title=document.createElement("div");title.className="game-title";title.textContent=g.name;let cat=document.createElement("div");cat.className="game-category";cat.textContent=g.category;let actions=document.createElement("div");actions.className="game-actions";let play=document.createElement("button");play.className="play";play.textContent="VER JOGO";play.onclick=()=>openGame(g);let fav=document.createElement("button");fav.className="heart";fav.textContent=favs.includes(g.name)?"♥":"♡";fav.onclick=()=>{favs=favs.includes(g.name)?favs.filter(x=>x!==g.name):[...favs,g.name];localStorage.setItem("cpx_favs",JSON.stringify(favs));render()};actions.append(play,fav);info.append(title,cat,actions);card.append(cover,info);grid.append(card)})}
+search.addEventListener("input",render);
+document.getElementById("favoritesBtn").onclick=()=>{showFavs=!showFavs;active="Todos";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.textContent==="Todos"));document.getElementById("favoritesBtn").classList.toggle("green",showFavs);render()};
+document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("show");
+render();
+let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("installBtn").style.display="inline-block"});document.getElementById("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}else alert("No Chrome, abra o menu ⋮ e escolha Instalar app ou Adicionar à tela inicial.")};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>

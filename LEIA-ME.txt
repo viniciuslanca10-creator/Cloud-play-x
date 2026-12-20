@@ -1,0 +1,21 @@
+CLOUD PLAY X — SITE PROTOTIPO
+
+Conteudo:
+- Site responsivo inspirado em plataformas modernas de cloud gaming, com identidade visual própria.
+- Biblioteca com 53 títulos, categorias, pesquisa e favoritos.
+- Manifest e service worker para permitir instalação como PWA quando hospedado em HTTPS.
+
+PARA PUBLICAR GRATUITAMENTE PELO CELULAR:
+1. Crie um repositório no GitHub.
+2. Envie os três arquivos: index.html, manifest.webmanifest e sw.js.
+3. No repositório, entre em Settings > Pages.
+4. Em Build and deployment, escolha Deploy from a branch.
+5. Selecione a branch main e a pasta /(root), depois Save.
+6. Aguarde a publicação. O GitHub mostrará um endereço https://...github.io/...
+7. Abra esse endereço no Chrome Android e escolha menu ⋮ > Instalar app ou Adicionar à tela inicial.
+
+LIMITACOES:
+- Este é um protótipo de site, não um serviço de streaming ativo nem APK nativo.
+- Jogos listados são entradas de catálogo; arquivos dos jogos e servidores não estão incluídos.
+- Streaming exige servidor compatível, rede, licenças e acesso autorizado.
+- Projeto independente, sem afiliação com NVIDIA GeForce NOW, Chikii ou Bikii.

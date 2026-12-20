@@ -1,0 +1,11 @@
+{
+  "name": "Cloud Play X",
+  "short_name": "Cloud Play X",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b100d",
+  "theme_color": "#101812",
+  "lang": "pt-BR",
+  "description": "Cloud Play X — biblioteca de jogos em nuvem"
+}
