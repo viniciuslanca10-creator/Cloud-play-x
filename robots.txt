@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://viniciuslanca10-creator.github.io/Cloud-play-x/sitemap.xml
