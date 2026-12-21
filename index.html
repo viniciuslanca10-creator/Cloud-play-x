@@ -51,6 +51,46 @@ footer{border-top:1px solid #263329;padding:25px clamp(16px,4vw,58px);color:#849
 #subscriptionsModal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82);overflow-y:auto}
 #subscriptionsModal.show{display:flex}
 #subscriptionsModal>.dialog{width:min(460px,100%);max-height:90vh;overflow-y:auto;margin:auto;background:#172119;border:1px solid #526a4b;padding:23px}
+
+/* Correção responsiva da janela de assinaturas */
+#subscriptionsModal{
+  position:fixed!important;
+  inset:0!important;
+  z-index:10000!important;
+  display:none;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box;
+  padding:12px!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+}
+#subscriptionsModal.show{display:flex!important}
+#subscriptionsModal>.dialog{
+  box-sizing:border-box!important;
+  width:min(460px, calc(100vw - 24px))!important;
+  max-width:100%!important;
+  max-height:calc(100dvh - 24px)!important;
+  min-height:0!important;
+  margin:auto!important;
+  padding:18px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  flex:0 1 auto!important;
+}
+#subscriptionsModal .plans,
+#subscriptionsModal .plan{box-sizing:border-box;min-width:0}
+@media(max-width:480px){
+  #subscriptionsModal{align-items:flex-start!important;padding:10px!important}
+  #subscriptionsModal>.dialog{
+    width:100%!important;
+    max-height:calc(100dvh - 20px)!important;
+    margin:0 auto!important;
+    padding:15px!important;
+  }
+}
+
 </style>
 </head>
 <body>
