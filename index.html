@@ -42,7 +42,44 @@ main{max-width:1440px;margin:auto;padding:36px clamp(16px,4vw,58px) 70px}
 .notice{margin-top:35px;background:#151e17;border-left:3px solid var(--green);padding:17px 19px;color:#c4d0c6;font-size:12px;line-height:1.6}.notice strong{color:white}
 footer{border-top:1px solid #263329;padding:25px clamp(16px,4vw,58px);color:#849288;font-size:10px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.dialog{width:min(460px,100%);background:#172119;border:1px solid #526a4b;padding:23px}.dialog h3{margin:0 0 10px;font-size:22px}.dialog p{color:#c2cec4;font-size:13px;line-height:1.6}.dialog button{margin-top:12px;width:100%}.plans{display:grid;gap:10px;margin:16px 0}.plan{border:1px solid #405044;background:#111a14;padding:12px;border-radius:4px}.plan h4{margin:0 0 5px;font-size:14px}.plan .price{font-size:22px;font-weight:900;color:#8fc5ff}.plan p{margin:5px 0 0;font-size:12px}.plan.featured-plan{border-color:#1677ff}
-#subscriptionsModal{position:fixed!important;inset:0!important;z-index:1000!important;display:none;align-items:center;justify-content:center;overflow-y:auto}#subscriptionsModal.show{display:flex!important}#subscriptionsModal .dialog{position:relative;margin:auto;max-height:90vh;overflow-y:auto}
+
+/* Janela de assinaturas: moldura fixa e conteúdo rolável dentro dela */
+#subscriptionsModal{
+  position:fixed!important;
+  inset:0!important;
+  z-index:10000!important;
+  display:none!important;
+  box-sizing:border-box;
+  padding:12px!important;
+  background:rgba(0,0,0,.82)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+}
+#subscriptionsModal.show{display:grid!important;place-items:center!important}
+#subscriptionsModal>.dialog{
+  box-sizing:border-box!important;
+  width:min(460px,100%)!important;
+  max-width:100%!important;
+  max-height:calc(100vh - 24px)!important;
+  max-height:calc(100dvh - 24px)!important;
+  min-height:0!important;
+  margin:auto!important;
+  padding:18px!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+}
+#subscriptionsModal .plans,
+#subscriptionsModal .plan{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:480px){
+  #subscriptionsModal{padding:10px!important}
+  #subscriptionsModal>.dialog{
+    width:100%!important;
+    max-height:calc(100vh - 20px)!important;
+    max-height:calc(100dvh - 20px)!important;
+    padding:15px!important;
+  }
+}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cover{height:155px}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:680px){header{height:58px;padding:0 6px;gap:4px;display:flex;justify-content:space-between;overflow:hidden}.brand{flex:1 1 auto;min-width:0;font-size:10px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:clip}.brand .beta{margin-left:2px!important;padding:2px 3px!important;font-size:7px!important;letter-spacing:.5px!important}.brand small{font-size:5px;letter-spacing:1px}.header-actions{flex:0 0 auto;gap:2px}.header-actions .btn{padding:5px 4px;font-size:8px;letter-spacing:0;white-space:nowrap}.header-actions .more-btn{width:30px;height:32px;padding:4px 3px;gap:4px}.header-actions .more-btn{font-size:24px}.nav{display:none}.hero{min-height:440px}.hero:before{right:-20%;width:75vw}.featured{grid-template-columns:1fr}.feature{min-height:120px}.section-top{align-items:start;flex-direction:column}.searchbar{max-width:none;width:100%}.cover{height:115px}}
